@@ -1,0 +1,7 @@
+offer_id,company,topic,domain,city,work_mode,tech_stack,deadline
+1,Company A,Banking AI assistant,GenAI,Tunis,hybrid,"python;rag;fastapi",2026-12-20
+2,Company B,Data quality platform,Data Engineering,Tunis,onsite,"sql;dbt;airflow",2026-12-15
+3,Company C,Churn prediction,Machine Learning,Ariana,hybrid,"python;mlflow;docker",2026-12-30
+4,Company D,Multi-agent support bot,Agentic AI,Remote,remote,"langgraph;python;mcp",2027-01-10
+5,Company E,Industrial vision,Computer Vision,Ben Arous,onsite,"pytorch;opencv;docker",2026-12-25
+6,Company F,Data lakehouse,Data Engineering,Tunis,hybrid,"spark;airflow;sql",2027-01-05

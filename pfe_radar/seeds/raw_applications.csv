@@ -1,0 +1,6 @@
+application_id,offer_id,sent_date,channel,status,response_date
+1,1,2026-11-20,email,interview,2026-11-28
+2,2,2026-11-22,portal,sent,
+3,3,2026-11-23,email,rejected,2026-11-30
+4,4,2026-11-25,portal,sent,
+5,6,2026-11-26,email,interview,2026-11-29

@@ -1,0 +1,20 @@
+name: 'pfe_radar'
+version: '1.0.0'
+profile: 'pfe_radar'
+
+clean-targets: ["target", "dbt_packages"]
+
+seeds:
+  pfe_radar:
+    +schema: raw
+
+models:
+  pfe_radar:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: marts
