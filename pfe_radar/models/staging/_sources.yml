@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: analytics_raw
+    tables:
+      - name: raw_offers
+      - name: raw_applications
