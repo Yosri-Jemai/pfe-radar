@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_offers
+    description: "Offers cleaned from the raw offers table. One row per offer."
+    columns:
+      - name: offer_id
+        description: "Unique identifier of the offer."
+        data_tests:
+          - unique
+          - not_null
+      - name: company
+        description: "Company publishing the offer."
+        data_tests:
+          - not_null
+      - name: work_mode
+        description: "onsite, hybrid or remote (lowercase)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['onsite', 'hybrid', 'remote']
+      - name: tech_stack
+        description: "List of technologies required by the offer."
+      - name: deadline
+        description: "Last date to apply."
+        data_tests:
+          - not_null
+
+  - name: stg_applications
+    description: "Applications cleaned from the raw applications table. One row per application."
+    columns:
+      - name: application_id
+        description: "Unique identifier of the application."
+        data_tests:
+          - unique
+          - not_null
+      - name: offer_id
+        description: "Offer this application was sent to."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_offers')
+                field: offer_id
+      - name: sent_date
+        description: "Date the application was sent."
+        data_tests:
+          - not_null
+      - name: channel
+        description: "How it was sent: email or portal."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['email', 'portal']
+      - name: status
+        description: "Application status."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['sent', 'interview', 'rejected', 'accepted']
+      - name: response_date
+        description: "Date of the company's answer. Empty if no answer yet."

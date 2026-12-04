@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: dim_offers
+    description: "One row per offer, with deadline information."
+    columns:
+      - name: offer_id
+        description: "Unique identifier of the offer."
+        data_tests:
+          - unique
+          - not_null
+      - name: days_until_deadline
+        description: "Days between today and the deadline (negative if passed)."
+      - name: deadline_passed
+        description: "True if the deadline is before today."
+        data_tests:
+          - not_null
+
+  - name: fct_applications
+    description: "One row per application, with response time. Built incrementally."
+    columns:
+      - name: application_id
+        description: "Unique identifier of the application."
+        data_tests:
+          - unique
+          - not_null
+      - name: offer_id
+        description: "Offer this application was sent to."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_offers')
+                field: offer_id
+      - name: days_to_response
+        description: "Days between sending and the answer. Empty if no answer."
+      - name: is_open
+        description: "True if no answer has been received yet."
+        data_tests:
+          - not_null
