@@ -1,0 +1,53 @@
+contract:
+  name: offers
+  version: 1.0.0
+  owner: yosri
+  description: "Internship offers tracked by PFE Radar."
+  table: analytics_marts.dim_offers
+  grain: "one row per offer"
+  update_frequency: "daily (batch)"
+
+columns:
+  - name: offer_id
+    type: integer
+    nullable: false
+    unique: true
+  - name: company
+    type: text
+    nullable: false
+  - name: topic
+    type: text
+    nullable: true
+  - name: domain
+    type: text
+    nullable: true
+  - name: city
+    type: text
+    nullable: true
+  - name: work_mode
+    type: text
+    nullable: false
+    allowed_values: [onsite, hybrid, remote]
+  - name: tech_stack
+    type: "text[]"
+    nullable: true
+  - name: deadline
+    type: date
+    nullable: false
+  - name: days_until_deadline
+    type: integer
+    nullable: true
+  - name: deadline_passed
+    type: boolean
+    nullable: false
+
+rules:
+  - rule: row_count_min
+    value: 1
+  - rule: column_unique
+    column: offer_id
+  - rule: column_not_null
+    column: deadline
+  - rule: column_values_in_set
+    column: work_mode
+    values: [onsite, hybrid, remote]

@@ -3,38 +3,112 @@ version: 2
 models:
   - name: dim_offers
     description: "One row per offer, with deadline information."
+    config:
+      contract:
+        enforced: true
     columns:
       - name: offer_id
         description: "Unique identifier of the offer."
+        data_type: integer
+        constraints:
+          - type: not_null
+          - type: primary_key
         data_tests:
           - unique
           - not_null
+      - name: company
+        description: "Company publishing the offer."
+        data_type: text
+        constraints:
+          - type: not_null
+      - name: topic
+        description: "Title of the internship topic."
+        data_type: text
+      - name: domain
+        description: "Domain of the offer (GenAI, Data Engineering...)."
+        data_type: text
+      - name: city
+        description: "City or Remote."
+        data_type: text
+      - name: work_mode
+        description: "onsite, hybrid or remote."
+        data_type: text
+        constraints:
+          - type: not_null
+      - name: tech_stack
+        description: "List of technologies required by the offer."
+        data_type: text[]
+      - name: deadline
+        description: "Last date to apply."
+        data_type: date
+        constraints:
+          - type: not_null
       - name: days_until_deadline
         description: "Days between today and the deadline (negative if passed)."
+        data_type: integer
       - name: deadline_passed
         description: "True if the deadline is before today."
+        data_type: boolean
+        constraints:
+          - type: not_null
         data_tests:
           - not_null
 
   - name: fct_applications
     description: "One row per application, with response time. Built incrementally."
+    config:
+      contract:
+        enforced: true
     columns:
       - name: application_id
         description: "Unique identifier of the application."
+        data_type: integer
+        constraints:
+          - type: not_null
+          - type: primary_key
         data_tests:
           - unique
           - not_null
       - name: offer_id
         description: "Offer this application was sent to."
+        data_type: integer
+        constraints:
+          - type: not_null
         data_tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('dim_offers')
                 field: offer_id
+      - name: company
+        description: "Company of the offer."
+        data_type: text
+      - name: domain
+        description: "Domain of the offer."
+        data_type: text
+      - name: channel
+        description: "email or portal."
+        data_type: text
+      - name: status
+        description: "Application status."
+        data_type: text
+        constraints:
+          - type: not_null
+      - name: sent_date
+        description: "Date the application was sent."
+        data_type: date
+        constraints:
+          - type: not_null
+      - name: response_date
+        description: "Date of the answer. Empty if no answer yet."
+        data_type: date
       - name: days_to_response
         description: "Days between sending and the answer. Empty if no answer."
+        data_type: integer
       - name: is_open
         description: "True if no answer has been received yet."
+        data_type: boolean
+        constraints:
+          - type: not_null
         data_tests:
           - not_null

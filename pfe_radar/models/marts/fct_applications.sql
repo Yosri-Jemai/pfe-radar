@@ -1,4 +1,4 @@
-{{ config(materialized='incremental', unique_key='application_id') }}
+{{ config(materialized='incremental', unique_key='application_id', on_schema_change='fail') }}
 
 select
     application_id,
