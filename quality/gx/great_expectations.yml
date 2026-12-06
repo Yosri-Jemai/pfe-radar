@@ -43,25 +43,25 @@ progress_bars:
 fluent_datasources:
   pfe_radar_pg:
     type: postgres
-    id: d601fb65-f0f2-409d-bfca-483641498664
+    id: a9f3414c-ff75-43df-b245-5dcaccad2f95
     assets:
       fct_applications:
         type: table
-        id: ef481eb5-c07e-4758-970d-7a50a6bd8725
+        id: d19a5491-4ac2-4fe1-9f60-900407849d99
         batch_metadata: {}
         batch_definitions:
           whole_table:
-            id: f21d840b-737d-4b0e-a459-5d52c52f5510
+            id: fa40333e-c3a8-46d9-a657-a4c4c74fe525
             partitioner:
         table_name: fct_applications
         schema_name: analytics_marts
       dim_offers:
         type: table
-        id: 0658fef6-445d-4937-ad76-8100c31fb3be
+        id: ec7a2827-97ce-4751-97f1-e1d84bb7ed67
         batch_metadata: {}
         batch_definitions:
           whole_table:
-            id: b5554606-cd38-4d18-a4bd-a6c2beab8472
+            id: 609c0e8d-9640-4fca-8ecd-fe9af41b5b5f
             partitioner:
         table_name: dim_offers
         schema_name: analytics_marts
