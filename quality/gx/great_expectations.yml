@@ -1,0 +1,69 @@
+config_version: 4.0
+config_variables_file_path: uncommitted/config_variables.yml
+plugins_directory: plugins/
+stores:
+  expectations_store:
+    class_name: ExpectationsStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: expectations/
+  validation_results_store:
+    class_name: ValidationResultsStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: uncommitted/validations/
+  checkpoint_store:
+    class_name: CheckpointStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      suppress_store_backend_id: true
+      base_directory: checkpoints/
+  validation_definition_store:
+    class_name: ValidationDefinitionStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: validation_definitions/
+expectations_store_name: expectations_store
+validation_results_store_name: validation_results_store
+checkpoint_store_name: checkpoint_store
+data_docs_sites:
+  local_site:
+    class_name: SiteBuilder
+    show_how_to_buttons: true
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: uncommitted/data_docs/local_site/
+    site_index_builder:
+      class_name: DefaultSiteIndexBuilder
+analytics_enabled:
+data_context_id: e0a0d796-4e9e-44c6-90bc-8426787b9f0e
+progress_bars:
+  globally: false
+  metric_calculations: false
+fluent_datasources:
+  pfe_radar_pg:
+    type: postgres
+    id: d601fb65-f0f2-409d-bfca-483641498664
+    assets:
+      fct_applications:
+        type: table
+        id: ef481eb5-c07e-4758-970d-7a50a6bd8725
+        batch_metadata: {}
+        batch_definitions:
+          whole_table:
+            id: f21d840b-737d-4b0e-a459-5d52c52f5510
+            partitioner:
+        table_name: fct_applications
+        schema_name: analytics_marts
+      dim_offers:
+        type: table
+        id: 0658fef6-445d-4937-ad76-8100c31fb3be
+        batch_metadata: {}
+        batch_definitions:
+          whole_table:
+            id: b5554606-cd38-4d18-a4bd-a6c2beab8472
+            partitioner:
+        table_name: dim_offers
+        schema_name: analytics_marts
+    connection_string: 
+      postgresql+psycopg2://dbt_user:dbt_pass@localhost:5432/pfe_radar

@@ -1,0 +1,233 @@
+{
+  "expectations": [
+    {
+      "id": "9edaa35a-6d2c-496c-8ea5-02cabb851099",
+      "kwargs": {
+        "column_set": [
+          "application_id",
+          "offer_id",
+          "company",
+          "domain",
+          "channel",
+          "status",
+          "sent_date",
+          "response_date",
+          "days_to_response",
+          "is_open"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "f5e90251-ba33-4b09-ad02-c95fe862f81b",
+      "kwargs": {
+        "column": "application_id",
+        "type_": "INTEGER"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "b785ad99-101e-4018-b11e-08758c07baab",
+      "kwargs": {
+        "column": "application_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "5f7fd703-bb0a-4374-8211-143017813c18",
+      "kwargs": {
+        "column": "application_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "096fc2c9-e5e4-4836-810d-64afb9066f49",
+      "kwargs": {
+        "column": "offer_id",
+        "type_": "INTEGER"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "b90e03f9-b7db-4086-aebf-05359335d27d",
+      "kwargs": {
+        "column": "offer_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f660cc4c-8f9d-435d-a1fc-4236d9eb032d",
+      "kwargs": {
+        "column": "company",
+        "type_": "TEXT"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "3a41a3d2-8d12-4e12-a3f0-a9e3079f9e50",
+      "kwargs": {
+        "column": "domain",
+        "type_": "TEXT"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "fd0b381d-1ce4-4acb-a2b6-b22dad0dc2be",
+      "kwargs": {
+        "column": "channel",
+        "type_": "TEXT"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "9b8a944f-b53c-4b66-ab10-294bc92ce331",
+      "kwargs": {
+        "column": "channel",
+        "value_set": [
+          "email",
+          "portal"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "6e1f807f-61e9-4abd-bebb-130be431664d",
+      "kwargs": {
+        "column": "status",
+        "type_": "TEXT"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "84320d55-a00b-42c4-8631-63e3a1a6eb4a",
+      "kwargs": {
+        "column": "status"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "c895e1ff-91d0-489f-91f0-8b8a488d0621",
+      "kwargs": {
+        "column": "status",
+        "value_set": [
+          "sent",
+          "interview",
+          "rejected",
+          "accepted"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "3e00425c-d843-469d-abde-a48b01b5fb84",
+      "kwargs": {
+        "column": "sent_date",
+        "type_": "DATE"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "772c59a0-aeda-4178-8250-ec1d0faf70cb",
+      "kwargs": {
+        "column": "sent_date"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "3fd2f72d-f4ed-4ecd-92e6-c18cfd216002",
+      "kwargs": {
+        "column": "response_date",
+        "type_": "DATE"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "53e93dd4-ecf1-417a-aeec-3ea2a48336a7",
+      "kwargs": {
+        "column": "days_to_response",
+        "type_": "INTEGER"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "0fae8353-5f1f-4108-853a-437ecfac98dc",
+      "kwargs": {
+        "column": "is_open",
+        "type_": "BOOLEAN"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "0e6b762f-8ebe-4b46-8e61-8639b9d5d699",
+      "kwargs": {
+        "column": "is_open"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "bb3c3c85-4cd8-4e3d-8602-408caa7d898e",
+      "kwargs": {
+        "min_value": 1
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "d2e6937a-de6c-4ed0-a6ee-141514090e3d",
+      "kwargs": {
+        "column_A": "response_date",
+        "column_B": "sent_date",
+        "ignore_row_if": "either_value_is_missing",
+        "or_equal": true
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_pair_values_a_to_be_greater_than_b"
+    }
+  ],
+  "id": "3d969bce-6abb-4a8c-840b-5f125f642d28",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "applications_suite",
+  "notes": null
+}

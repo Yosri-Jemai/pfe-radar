@@ -1,0 +1,223 @@
+{
+  "expectations": [
+    {
+      "id": "812cad07-8d8b-4d50-beb4-a695bf76f143",
+      "kwargs": {
+        "column_set": [
+          "offer_id",
+          "company",
+          "topic",
+          "domain",
+          "city",
+          "work_mode",
+          "tech_stack",
+          "deadline",
+          "days_until_deadline",
+          "deadline_passed"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "73f48c8f-fea6-4b4f-96c9-ffe1600ffb37",
+      "kwargs": {
+        "column": "offer_id",
+        "type_": "INTEGER"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "9016955e-1297-4455-8cc2-e167021651c7",
+      "kwargs": {
+        "column": "offer_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "299a3e4e-5d63-462b-a097-4bff6de94ff3",
+      "kwargs": {
+        "column": "offer_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "7417026a-40c0-49fa-bf57-99bbf5fd5248",
+      "kwargs": {
+        "column": "company",
+        "type_": "TEXT"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "c3d19ab4-7d63-4244-9ce1-25275b74f065",
+      "kwargs": {
+        "column": "company"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "fffcf61c-cc85-462a-a805-88c292803849",
+      "kwargs": {
+        "column": "topic",
+        "type_": "TEXT"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "64ce7e1a-f7ab-4e8d-8446-d65876f384e2",
+      "kwargs": {
+        "column": "domain",
+        "type_": "TEXT"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "44c09c5f-da16-431a-8466-2cbf75aa3429",
+      "kwargs": {
+        "column": "city",
+        "type_": "TEXT"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "eef2b0f8-9d04-4fc3-abe6-63f8a2cfc673",
+      "kwargs": {
+        "column": "work_mode",
+        "type_": "TEXT"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "445bc401-500d-48f0-b16b-8339a606fc36",
+      "kwargs": {
+        "column": "work_mode"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "2bbd5ca8-0cbc-4ba1-b2ea-8e1c660d9616",
+      "kwargs": {
+        "column": "work_mode",
+        "value_set": [
+          "onsite",
+          "hybrid",
+          "remote"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "25b2cb16-d22f-48f1-8e8e-c87bfc5bce25",
+      "kwargs": {
+        "column": "tech_stack",
+        "type_": "TEXT[]"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "9b9e798e-0cea-45de-bf1f-90f49cb828a8",
+      "kwargs": {
+        "column": "deadline",
+        "type_": "DATE"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "3f78c841-59f7-4fd7-92a2-159761147c70",
+      "kwargs": {
+        "column": "deadline"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "cce49410-77ce-4d9c-a602-fbe823f715f5",
+      "kwargs": {
+        "column": "days_until_deadline",
+        "type_": "INTEGER"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "c591a940-0728-406f-a3ee-62267f62c29a",
+      "kwargs": {
+        "column": "deadline_passed",
+        "type_": "BOOLEAN"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "8df47449-8b86-4b3c-aa6a-f4017c4f7666",
+      "kwargs": {
+        "column": "deadline_passed"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f3c774e5-69fe-4454-9cea-9e7c99497478",
+      "kwargs": {
+        "min_value": 1
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_be_between"
+    },
+    {
+      "id": "753b7101-073c-4911-b6c1-51de45133a70",
+      "kwargs": {
+        "column": "domain",
+        "value_set": [
+          "GenAI",
+          "Data Engineering",
+          "Machine Learning",
+          "Agentic AI",
+          "Computer Vision"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "9b23a9d9-4410-4a63-a3a3-da95baea17a3",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "offers_suite",
+  "notes": null
+}

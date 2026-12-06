@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "0658fef6-445d-4937-ad76-8100c31fb3be",
+      "name": "dim_offers"
+    },
+    "batch_definition": {
+      "id": "b5554606-cd38-4d18-a4bd-a6c2beab8472",
+      "name": "whole_table"
+    },
+    "datasource": {
+      "id": "d601fb65-f0f2-409d-bfca-483641498664",
+      "name": "pfe_radar_pg"
+    }
+  },
+  "id": "b83a547c-7641-420a-9298-ebbba1f7e159",
+  "name": "offers_validation",
+  "suite": {
+    "id": "9b23a9d9-4410-4a63-a3a3-da95baea17a3",
+    "name": "offers_suite"
+  }
+}

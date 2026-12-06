@@ -51,3 +51,6 @@ rules:
   - rule: column_values_in_set
     column: work_mode
     values: [onsite, hybrid, remote]
+  - rule: column_values_in_set
+    column: domain
+    values: [GenAI, Data Engineering, Machine Learning, Agentic AI, Computer Vision]
