@@ -1,0 +1,12 @@
+pfe_radar:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: pfe_radar_db
+      port: 5432
+      user: dbt_user
+      password: dbt_pass
+      dbname: pfe_radar
+      schema: analytics
+      threads: 4

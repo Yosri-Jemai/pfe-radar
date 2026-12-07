@@ -1,4 +1,5 @@
 """PFE Radar - build Great Expectations suites from the YAML data contracts and validate the marts."""
+import os
 import sys
 from pathlib import Path
 
@@ -8,7 +9,9 @@ from great_expectations.data_context.types.base import ProgressBarsConfig
 
 ROOT = Path(__file__).resolve().parent
 CONTRACTS_DIR = ROOT.parent / "contracts"
-CONNECTION = "postgresql+psycopg2://dbt_user:dbt_pass@localhost:5432/pfe_radar"
+CONNECTION = os.environ.get(
+    "WAREHOUSE_URL", "postgresql+psycopg2://dbt_user:dbt_pass@localhost:5432/pfe_radar"
+)
 
 # contract type -> type name returned by PostgreSQL through SQLAlchemy
 TYPE_MAP = {

@@ -1,6 +1,7 @@
 x-airflow-common:
   &airflow-common
-  image: apache/airflow:3.3.1
+  build: .
+  image: pfe-radar-airflow:3.3.1
   env_file:
     - .env
   environment:
@@ -15,12 +16,21 @@ x-airflow-common:
     AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW__API_AUTH__JWT_SECRET:-airflow_jwt_secret}
     AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
     AIRFLOW_CONFIG: '/opt/airflow/config/airflow.cfg'
+    DBT_PROFILES_DIR: /opt/airflow/dbt_profiles
+    WAREHOUSE_URL: postgresql+psycopg2://dbt_user:dbt_pass@pfe_radar_db:5432/pfe_radar
   volumes:
     - ./dags:/opt/airflow/dags
     - ./logs:/opt/airflow/logs
     - ./config:/opt/airflow/config
     - ./plugins:/opt/airflow/plugins
+    - ./dbt_profiles:/opt/airflow/dbt_profiles
+    - ../pfe_radar:/opt/airflow/pfe_radar
+    - ../quality:/opt/airflow/quality
+    - ../contracts:/opt/airflow/contracts
   user: "${AIRFLOW_UID:-50000}:0"
+  networks:
+    - default
+    - warehouse
   depends_on:
     &airflow-common-depends-on
     metadata-db:
@@ -124,3 +134,8 @@ services:
 
 volumes:
   airflow-db-volume:
+
+networks:
+  warehouse:
+    name: ${WAREHOUSE_NETWORK:-pfe-radar_default}
+    external: true
