@@ -1,0 +1,12 @@
+pfe_radar:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST', 'pfe_radar_db') }}"
+      port: "{{ env_var('DB_PORT', '5432') | as_number }}"
+      user: "{{ env_var('DB_USER', 'dbt_user') }}"
+      password: "{{ env_var('DB_PASSWORD', 'dbt_pass') }}"
+      dbname: "{{ env_var('DB_NAME', 'pfe_radar') }}"
+      schema: analytics
+      threads: 4
