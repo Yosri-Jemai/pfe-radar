@@ -27,6 +27,7 @@ x-airflow-common:
     - ../pfe_radar:/opt/airflow/pfe_radar
     - ../quality:/opt/airflow/quality
     - ../contracts:/opt/airflow/contracts
+    - ../spark_jobs:/opt/airflow/spark_jobs
   user: "${AIRFLOW_UID:-50000}:0"
   networks:
     - default

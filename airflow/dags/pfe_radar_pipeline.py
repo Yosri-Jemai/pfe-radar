@@ -39,4 +39,9 @@ with DAG(
         bash_command=f"{PYTHON_BIN} /opt/airflow/quality/run_checkpoint.py",
     )
 
-    dbt_seed >> dbt_run >> dbt_test >> gx_checkpoint
+    spark_skill_demand = BashOperator(
+        task_id="spark_skill_demand",
+        bash_command=f"{PYTHON_BIN} /opt/airflow/spark_jobs/skill_demand.py",
+    )
+
+    dbt_seed >> dbt_run >> dbt_test >> gx_checkpoint >> spark_skill_demand
