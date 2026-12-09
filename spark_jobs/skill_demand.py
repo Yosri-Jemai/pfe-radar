@@ -1,5 +1,6 @@
 """PFE Radar - Spark job: how many offers ask for each skill, per domain.
 Reads analytics_marts.dim_offers, writes analytics_spark.skill_demand."""
+
 import os
 
 import psycopg2
@@ -18,7 +19,11 @@ TARGET_TABLE = f"{TARGET_SCHEMA}.skill_demand"
 
 # Spark writes into its own schema, so it never mixes with tables owned by dbt
 with psycopg2.connect(
-    host=url.host, port=url.port or 5432, dbname=url.database, user=url.username, password=url.password
+    host=url.host,
+    port=url.port or 5432,
+    dbname=url.database,
+    user=url.username,
+    password=url.password,
 ) as conn:
     with conn.cursor() as cur:
         cur.execute(f"CREATE SCHEMA IF NOT EXISTS {TARGET_SCHEMA}")
@@ -43,13 +48,19 @@ demand = skills.groupBy("domain", "skill").agg(F.countDistinct("offer_id").alias
 per_domain = Window.partitionBy("domain")
 demand = (
     demand.join(offers.groupBy("domain").agg(F.count("*").alias("domain_offers")), "domain")
-    .withColumn("share_of_domain_offers", F.round(F.col("offers_count") / F.col("domain_offers"), 2))
-    .withColumn("rank_in_domain", F.row_number().over(per_domain.orderBy(F.desc("offers_count"), "skill")))
+    .withColumn(
+        "share_of_domain_offers", F.round(F.col("offers_count") / F.col("domain_offers"), 2)
+    )
+    .withColumn(
+        "rank_in_domain", F.row_number().over(per_domain.orderBy(F.desc("offers_count"), "skill"))
+    )
     .withColumn("computed_at", F.current_timestamp())
     .orderBy("domain", "rank_in_domain")
 )
 
-demand.write.jdbc(JDBC_URL, TARGET_TABLE, mode="overwrite", properties={**PROPS, "truncate": "true"})
+demand.write.jdbc(
+    JDBC_URL, TARGET_TABLE, mode="overwrite", properties={**PROPS, "truncate": "true"}
+)
 
 print(f"skill_demand written: {demand.count()} rows into {TARGET_TABLE}")
 demand.show(50, truncate=False)

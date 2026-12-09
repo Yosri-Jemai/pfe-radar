@@ -1,4 +1,4 @@
-# ---------- Stage 1: builder (installs the Python packages) ----------
+# builder
 FROM python:3.12-slim AS builder
 
 ENV PIP_NO_CACHE_DIR=1 \
@@ -10,7 +10,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-# ---------- Stage 2: runtime (the final, clean image) ----------
+# runtime
 FROM python:3.12-slim AS runtime
 
 ENV PATH="/opt/venv/bin:$PATH" \
@@ -25,7 +25,7 @@ COPY --from=builder /opt/venv /opt/venv
 WORKDIR /app
 RUN chown appuser:appuser /app
 
-# Project code (changes often, so it comes after the slow pip step)
+# Project code
 COPY --chown=appuser:appuser docker ./docker
 COPY --chown=appuser:appuser contracts ./contracts
 COPY --chown=appuser:appuser quality ./quality

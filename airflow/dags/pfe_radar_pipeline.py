@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 
-from airflow.sdk import DAG
 from airflow.providers.standard.operators.bash import BashOperator
+from airflow.sdk import DAG
 
 DBT_BIN = "/home/airflow/venv-dbt-gx/bin/dbt"
 PYTHON_BIN = "/home/airflow/venv-dbt-gx/bin/python"
@@ -18,7 +18,6 @@ with DAG(
     default_args=default_args,
     tags=["pfe_radar", "week3"],
 ) as dag:
-
     dbt_seed = BashOperator(
         task_id="dbt_seed",
         bash_command=f"cd {DBT_DIR} && {DBT_BIN} seed",

@@ -14,8 +14,8 @@ select
 from {{ ref('int_applications_enriched') }}
 
 {% if is_incremental() %}
-where sent_date >= (
-    select coalesce(max(sent_date), date '1900-01-01') - 3
-    from {{ this }}
-)
+    where sent_date >= (
+        select coalesce(max(sent_date), date '1900-01-01') - 3
+        from {{ this }}
+    )
 {% endif %}

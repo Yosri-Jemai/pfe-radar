@@ -43,27 +43,27 @@ progress_bars:
 fluent_datasources:
   pfe_radar_pg:
     type: postgres
-    id: c47d3448-104f-4829-9121-c1e11d1942e2
+    id: 208adfaa-46bb-4d6e-b748-6dc797907f73
     assets:
       fct_applications:
         type: table
-        id: dce889fe-186f-4085-823c-11e398ec5d4f
+        id: 044e84df-d666-4564-9d50-b5cea1afd718
         batch_metadata: {}
         batch_definitions:
           whole_table:
-            id: 3075b3f3-480e-4fc7-86fc-c69b5e1b0f5b
+            id: ca684ec4-67b0-438a-b963-83d1f274c84e
             partitioner:
         table_name: fct_applications
         schema_name: analytics_marts
       dim_offers:
         type: table
-        id: edc9385e-e4c5-456f-becb-8df509cbbd4d
+        id: 09c0df4f-1140-4633-b6f0-17f3bf928010
         batch_metadata: {}
         batch_definitions:
           whole_table:
-            id: 55e91017-6069-4f9a-a142-2745abfff579
+            id: c3ab4afd-1a23-4470-8857-68cd03b97a0c
             partitioner:
         table_name: dim_offers
         schema_name: analytics_marts
     connection_string: 
-      postgresql+psycopg2://dbt_user:dbt_pass@pfe_radar_db:5432/pfe_radar
+      postgresql+psycopg2://dbt_user:dbt_pass@localhost:5432/pfe_radar

@@ -1,10 +1,11 @@
 """PFE Radar - build Great Expectations suites from the YAML data contracts and validate the marts."""
+
 import os
 import sys
 from pathlib import Path
 
-import yaml
 import great_expectations as gx
+import yaml
 from great_expectations.data_context.types.base import ProgressBarsConfig
 
 ROOT = Path(__file__).resolve().parent
@@ -36,7 +37,10 @@ def build_expectations(contract):
             expectations.append(exp)
 
     # 1. table shape
-    add(E.ExpectTableColumnsToMatchSet(column_set=[c["name"] for c in cols], exact_match=True), "columns")
+    add(
+        E.ExpectTableColumnsToMatchSet(column_set=[c["name"] for c in cols], exact_match=True),
+        "columns",
+    )
 
     # 2. column level checks from the "columns" section
     for c in cols:
@@ -47,7 +51,10 @@ def build_expectations(contract):
         if c.get("unique"):
             add(E.ExpectColumnValuesToBeUnique(column=name), ("unique", name))
         if c.get("allowed_values"):
-            add(E.ExpectColumnValuesToBeInSet(column=name, value_set=c["allowed_values"]), ("set", name))
+            add(
+                E.ExpectColumnValuesToBeInSet(column=name, value_set=c["allowed_values"]),
+                ("set", name),
+            )
 
     # 3. business rules from the "rules" section
     for r in contract.get("rules", []):
@@ -59,12 +66,17 @@ def build_expectations(contract):
         elif kind == "column_not_null":
             add(E.ExpectColumnValuesToNotBeNull(column=r["column"]), ("notnull", r["column"]))
         elif kind == "column_values_in_set":
-            add(E.ExpectColumnValuesToBeInSet(column=r["column"], value_set=r["values"]), ("set", r["column"]))
+            add(
+                E.ExpectColumnValuesToBeInSet(column=r["column"], value_set=r["values"]),
+                ("set", r["column"]),
+            )
         elif kind == "column_pair_ordered":
             add(
                 E.ExpectColumnPairValuesAToBeGreaterThanB(
-                    column_A=r["later"], column_B=r["earlier"],
-                    or_equal=True, ignore_row_if="either_value_is_missing",
+                    column_A=r["later"],
+                    column_B=r["earlier"],
+                    or_equal=True,
+                    ignore_row_if="either_value_is_missing",
                 ),
                 ("pair", r["earlier"], r["later"]),
             )
@@ -100,11 +112,15 @@ def main():
         suite = context.suites.add_or_update(suite)
 
         validation = context.validation_definitions.add_or_update(
-            gx.ValidationDefinition(name=f"{meta['name']}_validation", data=batch_definition, suite=suite)
+            gx.ValidationDefinition(
+                name=f"{meta['name']}_validation", data=batch_definition, suite=suite
+            )
         )
         result = validation.run()
 
-        print(f"\n=== {meta['name']} ({meta['table']}) : {'PASSED' if result.success else 'FAILED'} ===")
+        print(
+            f"\n=== {meta['name']} ({meta['table']}) : {'PASSED' if result.success else 'FAILED'} ==="
+        )
         for r in result.results:
             status = "ok  " if r.success else "FAIL"
             cfg = r.expectation_config

@@ -1,13 +1,12 @@
 """PFE Radar - run all contract validations as one Great Expectations checkpoint.
 Exit code 0 = all checks passed, exit code 1 = at least one check failed."""
-import sys
-from pathlib import Path
 
-import yaml
+import sys
+
 import great_expectations as gx
+import yaml
 from great_expectations.checkpoint import UpdateDataDocsAction
 from great_expectations.data_context.types.base import ProgressBarsConfig
-
 from run_quality import CONNECTION, CONTRACTS_DIR, ROOT, build_expectations
 
 
@@ -38,7 +37,9 @@ def main():
 
         validations.append(
             context.validation_definitions.add_or_update(
-                gx.ValidationDefinition(name=f"{meta['name']}_validation", data=batch_definition, suite=suite)
+                gx.ValidationDefinition(
+                    name=f"{meta['name']}_validation", data=batch_definition, suite=suite
+                )
             )
         )
 
@@ -63,7 +64,9 @@ def main():
             details = r.result or {}
             print(f"   FAIL {cfg.type} -> {col}")
             if "unexpected_count" in details:
-                print(f"        bad rows: {details['unexpected_count']}  sample: {details.get('partial_unexpected_list')}")
+                print(
+                    f"        bad rows: {details['unexpected_count']}  sample: {details.get('partial_unexpected_list')}"
+                )
             elif "observed_value" in details:
                 print(f"        observed: {details['observed_value']}")
 
