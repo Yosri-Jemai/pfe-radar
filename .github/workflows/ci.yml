@@ -57,14 +57,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements.txt
+      - name: Build the tools image
+        run: docker build -t pfe-radar-tools:ci .
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: dbt build and Great Expectations quality gate
-        run: bash quality/run_pipeline.sh
+      - name: Run the pipeline inside the image
+        run: |
+          docker run --rm --network host \
+            -e DB_HOST \
+            -e WAREHOUSE_URL \
+            pfe-radar-tools:ci

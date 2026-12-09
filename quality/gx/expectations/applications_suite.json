@@ -1,7 +1,7 @@
 {
   "expectations": [
     {
-      "id": "9fb667f2-e4d0-4913-a1b3-90baedebff8a",
+      "id": "2b9b2096-760f-4ac3-8199-349791a1ea5e",
       "kwargs": {
         "column_set": [
           "application_id",
@@ -21,7 +21,7 @@
       "type": "expect_table_columns_to_match_set"
     },
     {
-      "id": "778f3919-3102-45fa-a9bc-ef7f3f9e99c4",
+      "id": "6c41b1d5-bb0f-40ed-9ed4-e27ff12f2592",
       "kwargs": {
         "column": "application_id",
         "type_": "INTEGER"
@@ -31,7 +31,7 @@
       "type": "expect_column_values_to_be_of_type"
     },
     {
-      "id": "a7f17ea2-7af8-4aa5-8140-590a739258a9",
+      "id": "648e4e2c-2342-49b5-9d89-d25c6194fc20",
       "kwargs": {
         "column": "application_id"
       },
@@ -40,7 +40,7 @@
       "type": "expect_column_values_to_not_be_null"
     },
     {
-      "id": "23dc4ad5-3fe2-46ef-8bab-844ab1f659a9",
+      "id": "6faf642d-a798-4203-b362-19bd310c5adb",
       "kwargs": {
         "column": "application_id"
       },
@@ -49,7 +49,7 @@
       "type": "expect_column_values_to_be_unique"
     },
     {
-      "id": "7151e3f5-3441-4cf1-918a-348e8d10dcb1",
+      "id": "bd21d3fa-0942-4b1a-8eda-f35be71f4141",
       "kwargs": {
         "column": "offer_id",
         "type_": "INTEGER"
@@ -59,7 +59,7 @@
       "type": "expect_column_values_to_be_of_type"
     },
     {
-      "id": "7092c2d9-0f16-4896-adf4-d702c1a5c84c",
+      "id": "b1f79e79-fa95-4c69-bbe0-b1aa44e8f5c4",
       "kwargs": {
         "column": "offer_id"
       },
@@ -68,7 +68,7 @@
       "type": "expect_column_values_to_not_be_null"
     },
     {
-      "id": "dc21b599-d438-4cc7-8260-be68081e7776",
+      "id": "c50465c4-cf0b-4c9a-ad51-b6a599d51447",
       "kwargs": {
         "column": "company",
         "type_": "TEXT"
@@ -78,7 +78,7 @@
       "type": "expect_column_values_to_be_of_type"
     },
     {
-      "id": "409787de-d7a6-4546-a5e7-ada735f51c5f",
+      "id": "db93b1bf-0cbf-4aac-8683-cf5a3faaf99c",
       "kwargs": {
         "column": "domain",
         "type_": "TEXT"
@@ -88,7 +88,7 @@
       "type": "expect_column_values_to_be_of_type"
     },
     {
-      "id": "9ac17c29-d248-4df7-8230-e7c18cba5fe7",
+      "id": "c3a554a3-8f4f-4ad2-b34c-57bf36ec3e3f",
       "kwargs": {
         "column": "channel",
         "type_": "TEXT"
@@ -98,7 +98,7 @@
       "type": "expect_column_values_to_be_of_type"
     },
     {
-      "id": "cc12e3c2-5b31-47d4-981d-f8ec9855483d",
+      "id": "1bc0de9e-4c1b-4023-969f-b3938dc18742",
       "kwargs": {
         "column": "channel",
         "value_set": [
@@ -111,7 +111,7 @@
       "type": "expect_column_values_to_be_in_set"
     },
     {
-      "id": "b078cd14-120a-4939-a747-cdf8f75089a1",
+      "id": "3c34b16f-99d0-419e-b35f-a1d040003d6e",
       "kwargs": {
         "column": "status",
         "type_": "TEXT"
@@ -121,7 +121,7 @@
       "type": "expect_column_values_to_be_of_type"
     },
     {
-      "id": "e95e9c9f-f500-4abf-94a4-246ffab2484b",
+      "id": "b38a0bac-d3d3-4fc2-b3f7-3628240ea342",
       "kwargs": {
         "column": "status"
       },
@@ -130,7 +130,7 @@
       "type": "expect_column_values_to_not_be_null"
     },
     {
-      "id": "ab62a2cd-80f5-4076-a270-65ddef0e12f9",
+      "id": "e2f90d30-1cf1-476d-b382-ae4eeb7f2869",
       "kwargs": {
         "column": "status",
         "value_set": [
@@ -145,7 +145,7 @@
       "type": "expect_column_values_to_be_in_set"
     },
     {
-      "id": "85dfb8e6-390a-4bd5-96a6-980805bc4c10",
+      "id": "8873f4ae-d5fc-4572-be2a-de7494455466",
       "kwargs": {
         "column": "sent_date",
         "type_": "DATE"
@@ -155,7 +155,7 @@
       "type": "expect_column_values_to_be_of_type"
     },
     {
-      "id": "9fae85d6-0a9a-414d-82b3-067849e48c6e",
+      "id": "1fbfc093-3222-44de-9545-5aeae8c103fe",
       "kwargs": {
         "column": "sent_date"
       },
@@ -164,7 +164,7 @@
       "type": "expect_column_values_to_not_be_null"
     },
     {
-      "id": "46635e40-b217-44fe-8d4d-03f709c868e1",
+      "id": "d3a06dbe-f2ac-47c0-9a43-0f5c82cda3ac",
       "kwargs": {
         "column": "response_date",
         "type_": "DATE"
@@ -174,7 +174,7 @@
       "type": "expect_column_values_to_be_of_type"
     },
     {
-      "id": "501c1fbe-cf93-4992-ba9a-e2f01e6452e0",
+      "id": "ddcaed63-51bd-4d44-b72d-ebe8ac8e5c5c",
       "kwargs": {
         "column": "days_to_response",
         "type_": "INTEGER"
@@ -184,7 +184,7 @@
       "type": "expect_column_values_to_be_of_type"
     },
     {
-      "id": "b812d969-e6a2-432b-aad2-5413782231eb",
+      "id": "13830874-c638-4c32-afda-9126a8f28a98",
       "kwargs": {
         "column": "is_open",
         "type_": "BOOLEAN"
@@ -194,7 +194,7 @@
       "type": "expect_column_values_to_be_of_type"
     },
     {
-      "id": "f07cd1b3-aa2b-4433-8b57-5f5bb24169c6",
+      "id": "935640f6-567c-4c74-a794-6df7c77137dd",
       "kwargs": {
         "column": "is_open"
       },
@@ -203,7 +203,7 @@
       "type": "expect_column_values_to_not_be_null"
     },
     {
-      "id": "324d3aa2-eacf-4716-9edf-c3bed5033a51",
+      "id": "b349bf4a-c8dd-41c3-8781-bd81399cae1b",
       "kwargs": {
         "min_value": 1
       },
@@ -212,7 +212,7 @@
       "type": "expect_table_row_count_to_be_between"
     },
     {
-      "id": "5d06c80e-c719-4449-8439-62985bf10d0e",
+      "id": "c85b41ec-f047-4ed3-b9fc-9746ba1f661b",
       "kwargs": {
         "column_A": "response_date",
         "column_B": "sent_date",

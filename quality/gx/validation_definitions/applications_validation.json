@@ -1,15 +1,15 @@
 {
   "data": {
     "asset": {
-      "id": "044e84df-d666-4564-9d50-b5cea1afd718",
+      "id": "196e44b7-3231-4a2e-bf08-e379418ce952",
       "name": "fct_applications"
     },
     "batch_definition": {
-      "id": "ca684ec4-67b0-438a-b963-83d1f274c84e",
+      "id": "0055fa98-af8a-4870-a35f-f1e10ab8d2aa",
       "name": "whole_table"
     },
     "datasource": {
-      "id": "208adfaa-46bb-4d6e-b748-6dc797907f73",
+      "id": "22a8cbd1-3e84-4a91-8305-f1e4a4f547e9",
       "name": "pfe_radar_pg"
     }
   },
