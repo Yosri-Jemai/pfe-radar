@@ -15,6 +15,10 @@
       "name": "applications_validation"
     },
     {
+      "id": "4d912df6-b073-4d9a-bd90-822d1da99f28",
+      "name": "fct_domain_funnel_validation"
+    },
+    {
       "id": "b83a547c-7641-420a-9298-ebbba1f7e159",
       "name": "offers_validation"
     }

@@ -1,0 +1,47 @@
+# GENERATED from specs/fct_domain_funnel.yml - do not edit by hand.
+# Run: python tools/generate_from_spec.py
+version: 2
+models:
+- name: fct_domain_funnel
+  description: 'One row per domain: offers, applications, interviews and open applications.'
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: domain
+    description: Domain of the offers (GenAI, Data Engineering...).
+    data_type: text
+    constraints:
+    - type: not_null
+    - type: primary_key
+    data_tests:
+    - not_null
+    - unique
+  - name: offers_count
+    description: Number of offers in the domain.
+    data_type: integer
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: applications_count
+    description: Number of applications sent to offers of the domain.
+    data_type: integer
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: interviews_count
+    description: Applications that reached the interview status.
+    data_type: integer
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null
+  - name: open_applications
+    description: Applications still waiting for an answer.
+    data_type: integer
+    constraints:
+    - type: not_null
+    data_tests:
+    - not_null

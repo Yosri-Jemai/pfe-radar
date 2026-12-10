@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "7dcb6f96-2dec-4e91-9d27-ca876e7d6724",
+      "name": "fct_domain_funnel"
+    },
+    "batch_definition": {
+      "id": "dbe64554-843c-46db-9ad1-176902d9f84a",
+      "name": "whole_table"
+    },
+    "datasource": {
+      "id": "b87c61d4-392f-4e8b-9d1a-ae8b9e34e1cc",
+      "name": "pfe_radar_pg"
+    }
+  },
+  "id": "4d912df6-b073-4d9a-bd90-822d1da99f28",
+  "name": "fct_domain_funnel_validation",
+  "suite": {
+    "id": "90481e71-e797-43f9-ac87-fe18450b64e8",
+    "name": "fct_domain_funnel_suite"
+  }
+}

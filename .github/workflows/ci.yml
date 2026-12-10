@@ -36,6 +36,9 @@ jobs:
       - name: SQLFluff - lint dbt models
         run: sqlfluff lint pfe_radar/models pfe_radar/tests
 
+      - name: Table specs are in sync with the generated files
+        run: python tools/generate_from_spec.py --check
+
       - name: Unit tests
         run: pytest
 

@@ -8,7 +8,7 @@ from run_quality import TYPE_MAP, build_expectations
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTRACT_FILES = sorted((ROOT / "contracts").glob("*.yml"))
-DBT_MARTS_FILE = ROOT / "pfe_radar" / "models" / "marts" / "_marts.yml"
+DBT_MARTS_DIR = ROOT / "pfe_radar" / "models" / "marts"
 
 
 def load_contract(path):
@@ -16,8 +16,11 @@ def load_contract(path):
 
 
 def load_dbt_models():
-    models = yaml.safe_load(DBT_MARTS_FILE.read_text())["models"]
-    return {model["name"]: model for model in models}
+    models = {}
+    for path in sorted(DBT_MARTS_DIR.glob("*.yml")):
+        for model in yaml.safe_load(path.read_text()).get("models", []):
+            models[model["name"]] = model
+    return models
 
 
 def test_contract_files_exist():

@@ -1,0 +1,33 @@
+# GENERATED from specs/fct_domain_funnel.yml - do not edit by hand.
+# Run: python tools/generate_from_spec.py
+contract:
+  name: fct_domain_funnel
+  version: 1.0.0
+  owner: yosri
+  description: 'One row per domain: offers, applications, interviews and open applications.'
+  table: analytics_marts.fct_domain_funnel
+  grain: one row per domain
+  update_frequency: daily (batch)
+columns:
+- name: domain
+  type: text
+  nullable: false
+  unique: true
+- name: offers_count
+  type: integer
+  nullable: false
+- name: applications_count
+  type: integer
+  nullable: false
+- name: interviews_count
+  type: integer
+  nullable: false
+- name: open_applications
+  type: integer
+  nullable: false
+rules:
+- rule: row_count_min
+  value: 1
+- rule: column_pair_ordered
+  earlier: interviews_count
+  later: applications_count

@@ -1,0 +1,36 @@
+table:
+  name: fct_domain_funnel
+  schema: analytics_marts
+  description: "One row per domain: offers, applications, interviews and open applications."
+  grain: "one row per domain"
+  owner: yosri
+
+columns:
+  - name: domain
+    type: text
+    nullable: false
+    unique: true
+    description: "Domain of the offers (GenAI, Data Engineering...)."
+  - name: offers_count
+    type: integer
+    nullable: false
+    description: "Number of offers in the domain."
+  - name: applications_count
+    type: integer
+    nullable: false
+    description: "Number of applications sent to offers of the domain."
+  - name: interviews_count
+    type: integer
+    nullable: false
+    description: "Applications that reached the interview status."
+  - name: open_applications
+    type: integer
+    nullable: false
+    description: "Applications still waiting for an answer."
+
+rules:
+  - rule: row_count_min
+    value: 1
+  - rule: column_pair_ordered
+    earlier: interviews_count
+    later: applications_count
