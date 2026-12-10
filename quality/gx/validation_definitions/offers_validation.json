@@ -1,15 +1,15 @@
 {
   "data": {
     "asset": {
-      "id": "416520a7-fd24-4699-8c6d-41a4c10243e8",
+      "id": "0b70162f-673c-4c37-b98e-dd436ac3d599",
       "name": "dim_offers"
     },
     "batch_definition": {
-      "id": "2130e243-b403-4b6b-89b5-c72c8fdc3aea",
+      "id": "1f8f5866-5cf7-49f2-bb25-b42c2aae3771",
       "name": "whole_table"
     },
     "datasource": {
-      "id": "22a8cbd1-3e84-4a91-8305-f1e4a4f547e9",
+      "id": "435d0d88-b24d-4a0e-b2cd-fa7e769d8a81",
       "name": "pfe_radar_pg"
     }
   },

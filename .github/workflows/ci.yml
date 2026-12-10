@@ -16,10 +16,16 @@ jobs:
           cache: pip
           cache-dependency-path: |
             requirements.txt
+            requirements-spark.txt
             requirements-dev.txt
 
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
       - name: Install dependencies
-        run: pip install -r requirements.txt -r requirements-dev.txt
+        run: pip install -r requirements.txt -r requirements-spark.txt -r requirements-dev.txt
 
       - name: Ruff - lint Python
         run: ruff check .
